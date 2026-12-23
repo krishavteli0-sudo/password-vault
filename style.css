@@ -1,0 +1,21 @@
+:root{--blue:#1f8bff;--ink:#eaf4ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#0a2a55,#000 55%) #000;color:var(--ink);font:16px system-ui,sans-serif;padding:16px;max-width:480px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px}
+#bars{display:flex;gap:6px}#bars i{width:26px;height:5px;border-radius:4px;background:#16263d;transition:.4s}#bars i.on{background:var(--blue);box-shadow:0 0 12px var(--blue)}
+section,.card{background:#ffffff0d;border:1px solid #1f8bff55;border-radius:18px;padding:16px;margin:14px 0;backdrop-filter:blur(12px);animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #1f8bff66;background:#03101f;color:var(--ink);font:inherit}
+button{background:var(--blue);border:0;color:#001026;font-weight:700}button:active{transform:scale(.97)}
+button.alt{background:transparent;border:1px solid var(--blue);color:var(--ink)}
+.row{display:flex;gap:8px}
+meter{width:100%}
+#pat{display:block;margin:auto;width:270px;height:270px;touch-action:none}
+.cam{position:relative;aspect-ratio:3/4;border-radius:50%;overflow:hidden;border:3px solid var(--blue);box-shadow:0 0 30px #1f8bff88;width:80%;margin:auto}
+.cam video,.cam canvas{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam:after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--blue);box-shadow:0 0 14px var(--blue);animation:scan 2s ease-in-out infinite alternate}
+@keyframes scan{from{top:8%}to{top:92%}}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid button{aspect-ratio:1;overflow:hidden;font-size:12px;word-break:break-all;margin:0}
+#view{position:fixed;inset:0;background:#000;padding:16px;display:flex;flex-direction:column;justify-content:center}#view img,#view video{max-width:100%;max-height:70vh;margin:auto}
+#msg{color:#8cc4ff;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
